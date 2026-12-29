@@ -1,19 +1,10 @@
 import numpy as np
 
 
-def eval_rastrigin(row: np.ndarray):
-    """
-        apply rastrigin-function to row
-
-    :param row:
-    :return:
-    """
-
-    def _func(d):
-        return d**2 - 10 * np.cos(np.pi * d) + 10
-
-    f_arr = np.frompyfunc(_func, 1, 1)
-    return np.sum(f_arr(row))
+def eval_rastrigin(row: np.ndarray, *, axis=None):
+    """Sum the Rastrigin terms, optionally along one axis of a swarm."""
+    row = np.asarray(row, dtype=float)
+    return np.sum(row**2 - 10 * np.cos(np.pi * row) + 10, axis=axis)
 
 
 def eval_square(row: np.ndarray):

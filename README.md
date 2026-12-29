@@ -25,6 +25,24 @@ $ poetry install
 [main.py](main.py) offers an entry point to play around. 
 To plot the solutions, you need to install matplotlib.
 
+## NumPy PSO
+
+The NumPy variant of the [PSO tutorial](pso.ipynb) evaluates the whole swarm
+at once. By default, it minimizes the project's Rastrigin function with
+each coordinate in `[-5.2, 5.2]`.
+
+```python
+from pso.pso_np import run_pso
+
+point, score = run_pso(num_particles=30, dims=3, iterations=100, seed=42)
+print(point, score)
+```
+
+The initial swarm counts as the first iteration. To minimize a different
+function, pass a callable that returns one score per row, e.g.
+`objective=lambda x: (x**2).sum(axis=1)`. Set `bound` to change the search
+interval to `[-bound, bound]`.
+
 ## PSO
 
 This is a common implementation of the PSO, only with some
